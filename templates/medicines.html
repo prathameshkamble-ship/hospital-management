@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Medicines</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Medicines</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/patients">Patients</a>
+        <a href="/doctors">Doctors</a>
+        <a href="/appointments">Appointments</a>
+        <a href="/billing">Billing</a>
+        <a href="/reports">Reports</a>
+    </nav>
+
+    <h2>Add Medicine</h2>
+    <form method="POST">
+        <input type="text" name="name" placeholder="Medicine Name" required>
+        <select name="patient_id" required>
+            <option value="">Select Patient</option>
+            {% for p in patients %}
+            <option value="{{ p[0] }}">{{ p[1] }}</option>
+            {% endfor %}
+        </select>
+        <input type="text" name="dosage" placeholder="Dosage" required>
+        <input type="submit" value="Add Medicine">
+    </form>
+
+    <h2>All Medicines</h2>
+    <table>
+        <tr>
+            <th>ID</th><th>Name</th><th>Patient</th><th>Dosage</th>
+        </tr>
+        {% for m in medicines %}
+        <tr>
+            <td>{{ m.id }}</td>
+            <td>{{ m.name }}</td>
+            <td>{{ m.patient }}</td>
+            <td>{{ m.dosage }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+</body>
+</html>

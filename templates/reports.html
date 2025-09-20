@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reports</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Reports</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/patients">Patients</a>
+        <a href="/doctors">Doctors</a>
+        <a href="/appointments">Appointments</a>
+        <a href="/medicines">Medicines</a>
+        <a href="/billing">Billing</a>
+        <a href="/reports">Reports</a>
+    </nav>
+
+    <h2>Summary</h2>
+    <ul>
+        <li>Total Patients: {{ total_patients }}</li>
+        <li>Total Doctors: {{ total_doctors }}</li>
+        <li>Total Appointments: {{ total_appointments }}</li>
+        <li>Total Revenue: ₹{{ total_revenue }}</li>
+    </ul>
+</div>
+</body>
+</html>
